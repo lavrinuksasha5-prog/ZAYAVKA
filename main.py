@@ -4,9 +4,10 @@ from telethon import TelegramClient
 from telethon.errors import FloodWaitError
 from telethon.sessions import StringSession
 from telethon.tl.functions.messages import (
-    GetChatInviteRequestsRequest,
+    GetChatInviteImportersRequest,
     HideChatInviteRequest,
 )
+from telethon.tl.types import InputUserEmpty
 
 API_ID = int(os.environ["API_ID"])
 API_HASH = os.environ["API_HASH"]
@@ -25,8 +26,11 @@ async def main():
 
         while True:
             result = await client(
-                GetChatInviteRequestsRequest(
+                GetChatInviteImportersRequest(
                     peer=entity,
+                    requested=True,
+                    offset_date=0,
+                    offset_user=InputUserEmpty(),
                     limit=100,
                 )
             )
