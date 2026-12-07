@@ -5,7 +5,7 @@ from telethon.errors import FloodWaitError
 from telethon.sessions import StringSession
 from telethon.tl.functions.messages import (
     GetChatInviteImportersRequest,
-    HideChatInviteRequest,
+    HideChatJoinRequestRequest,
 )
 from telethon.tl.types import InputUserEmpty
 
@@ -41,7 +41,7 @@ async def main():
             for user in users:
                 try:
                     await client(
-                        HideChatInviteRequest(
+                        HideChatJoinRequestRequest(
                             peer=entity,
                             user_id=user,
                             approved=True,
