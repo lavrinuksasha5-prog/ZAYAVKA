@@ -32,13 +32,16 @@ async def main():
         log.info("Бот запущен. Начинаю принимать старые заявки...")
         
         try:
-            # Этот метод одобряет ВСЕ заявки разом на стороне сервера Telegram
+            # ЭТА СТРОКА ЗАСТАВЛЯЕТ БОТА "УВИДЕТЬ" КАНАЛ
+            await app.get_chat(CHAT_ID) 
+            
+            # А теперь одобряем
             result = await app.approve_all_chat_join_requests(chat_id=CHAT_ID)
             
             if result:
                 log.info("✅ Команда на одобрение всех заявок успешно отправлена!")
             else:
-                log.error("❌ Telegram вернул False. Возможно, заявок нет или у бота нет прав.")
+                log.error("❌ Telegram вернул False.")
                 
         except FloodWait as e:
             # Если Telegram говорит "слишком быстро", ждем и пробуем еще раз
