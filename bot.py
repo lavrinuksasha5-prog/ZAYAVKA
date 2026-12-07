@@ -12,28 +12,27 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(mess
 log = logging.getLogger(__name__)
 
 async def main():
-    # Убрали in_memory=True, сессия будет сохраняться на диск
     async with Client(
         "my_bot",
         api_id=API_ID,
         api_hash=API_HASH,
         bot_token=BOT_TOKEN,
     ) as app:
-        log.info("Бот запущен. Сначала знакомлюсь с каналом...")
+        log.info("Бот запущен. Загружаю список диалогов для кеширования...")
         
         try:
-            # Сначала "встречаемся" с каналом, чтобы Pyrogram закешировал peer
-            chat = await app.get_chat(CHAT_ID)
-            log.info(f"✅ Канал найден: {chat.title} (ID: {chat.id})")
+            # ГЛАВНОЕ ИСПРАВЛЕНИЕ: получаем диалоги, чтобы Pyrogram закешировал peer
+            async for dialog in app.get_dialogs():
+                if dialog.chat.id == CHAT_ID:
+                    log.info(f"✅ Канал найден в диалогах: {dialog.chat.title}")
             
-            # Теперь одобряем все заявки
             log.info("Начинаю принимать все заявки...")
             result = await app.approve_all_chat_join_requests(chat_id=CHAT_ID)
             
             if result:
                 log.info("✅ Команда на одобрение всех заявок отправлена!")
             else:
-                log.error("❌ Telegram вернул False, возможно заявок нет или недостаточно прав.")
+                log.error("❌ Telegram вернул False.")
                 
         except FloodWait as e:
             log.warning(f"⚠️ FloodWait: ждём {e.value} секунд...")
