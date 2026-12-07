@@ -7,7 +7,7 @@ from aiogram.types import Message
 from aiogram.exceptions import TelegramRetryAfter, TelegramBadRequest
 
 # --- Конфиг из переменных окружения Railway ---
-BOT_TOKEN = os.environ.get("BOT_TOKEN")
+BOT_TOKEN = "9054840973:AAHA6IUWF8Bap5N_33mU883iUqAbJ4-roto"
 CHAT_ID = int(os.environ.get("CHAT_ID", "-1004306238403"))
 ADMIN_ID = int(os.environ.get("ADMIN_ID", "0"))  # твой личный Telegram ID
 
